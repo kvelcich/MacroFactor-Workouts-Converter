@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-from garmin import _date_from_messages, read_activity_date
+from workout_converter.garmin.activity import _date_from_messages, read_activity_date
 
 FIT_PATH = Path(__file__).parent / "fixtures" / "activity.fit"
 

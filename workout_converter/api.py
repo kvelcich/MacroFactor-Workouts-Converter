@@ -1,8 +1,8 @@
 from pathlib import Path
 
-from garmin import read_activity_date
-from macrofactor import read_workout
-from workout import Workout
+from workout_converter.garmin.activity import read_activity_date
+from workout_converter.macrofactor.parser import read_workout
+from workout_converter.workout import Workout
 
 
 def _find_workout(macrofactor_xlsx: Path, garmin_fit: Path) -> Workout:

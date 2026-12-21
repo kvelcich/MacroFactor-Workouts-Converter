@@ -1,5 +1,8 @@
-from garmin_types import GARMIN_WORKOUTS, GarminWorkout
-from macrofactor_types import MACROFACTOR_EXERCISES, MacroFactorExercise
+from workout_converter.garmin.types import GARMIN_WORKOUTS, GarminWorkout
+from workout_converter.macrofactor.types import (
+    MACROFACTOR_EXERCISES,
+    MacroFactorExercise,
+)
 
 EXERCISE_MAP: dict[MacroFactorExercise, GarminWorkout] = {
     MACROFACTOR_EXERCISES.CABLE_ROW: GARMIN_WORKOUTS.SEATED_CABLE_ROW,

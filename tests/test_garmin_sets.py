@@ -1,11 +1,11 @@
 import pytest
 from garmin_fit_sdk import Decoder, Encoder, Profile, Stream
 
-from garmin_sets import build_set_messages
-from garmin_types import GarminWorkout
-from garmin_workouts import EXERCISE_MAP
-from macrofactor_types import MacroFactorExercise
-from workout import ExerciseSet, Workout
+from workout_converter.garmin.sets import build_set_messages
+from workout_converter.garmin.types import GarminWorkout
+from workout_converter.garmin.workouts import EXERCISE_MAP
+from workout_converter.macrofactor.types import MacroFactorExercise
+from workout_converter.workout import ExerciseSet, Workout
 
 
 def _workout() -> Workout:

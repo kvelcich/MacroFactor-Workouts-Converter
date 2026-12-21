@@ -2,7 +2,7 @@ import argparse
 from collections.abc import Sequence
 from pathlib import Path
 
-from api import convert
+from workout_converter.api import convert
 
 
 def main(argv: Sequence[str] | None = None) -> None:

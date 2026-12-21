@@ -5,7 +5,7 @@ from garmin_fit_sdk import Profile
 
 
 @dataclass(frozen=True)
-class GarminWorkout:
+class GarminExercise:
     category: str
     subtype: str
 
@@ -23,22 +23,22 @@ class GarminSet(_RequiredSetFields, total=False):
     weight_display_unit: str
 
 
-class _GarminWorkouts(NamedTuple):
-    SEATED_CABLE_ROW: GarminWorkout
-    DUMBBELL_BICEPS_CURL: GarminWorkout
-    PUSH_UP: GarminWorkout
-    AIR_SQUAT: GarminWorkout
-    BARBELL_BENCH_PRESS: GarminWorkout
-    LAT_PULLDOWN: GarminWorkout
+class _GarminExercises(NamedTuple):
+    SEATED_CABLE_ROW: GarminExercise
+    DUMBBELL_BICEPS_CURL: GarminExercise
+    PUSH_UP: GarminExercise
+    AIR_SQUAT: GarminExercise
+    BARBELL_BENCH_PRESS: GarminExercise
+    LAT_PULLDOWN: GarminExercise
 
 
-GARMIN_WORKOUTS = _GarminWorkouts(
-    SEATED_CABLE_ROW=GarminWorkout("row", "seated_cable_row"),
-    DUMBBELL_BICEPS_CURL=GarminWorkout("curl", "dumbbell_biceps_curl"),
-    PUSH_UP=GarminWorkout("push_up", "push_up"),
-    AIR_SQUAT=GarminWorkout("squat", "air_squat"),
-    BARBELL_BENCH_PRESS=GarminWorkout("bench_press", "barbell_bench_press"),
-    LAT_PULLDOWN=GarminWorkout("pull_up", "lat_pulldown"),
+GARMIN_EXERCISES = _GarminExercises(
+    SEATED_CABLE_ROW=GarminExercise("row", "seated_cable_row"),
+    DUMBBELL_BICEPS_CURL=GarminExercise("curl", "dumbbell_biceps_curl"),
+    PUSH_UP=GarminExercise("push_up", "push_up"),
+    AIR_SQUAT=GarminExercise("squat", "air_squat"),
+    BARBELL_BENCH_PRESS=GarminExercise("bench_press", "barbell_bench_press"),
+    LAT_PULLDOWN=GarminExercise("pull_up", "lat_pulldown"),
 )
 
 
@@ -50,13 +50,13 @@ def _profile_number(type_name: str, name: str) -> int:
     raise ValueError(f"Invalid Garmin {type_name} value: {name}")
 
 
-def resolve_subtype(exercise: GarminWorkout) -> int:
+def resolve_subtype(exercise: GarminExercise) -> int:
     _profile_number("exercise_category", exercise.category)
     return _profile_number(f"{exercise.category}_exercise_name", exercise.subtype)
 
 
 def _validate_exercises() -> None:
-    for exercise in GARMIN_WORKOUTS:
+    for exercise in GARMIN_EXERCISES:
         resolve_subtype(exercise)
 
 

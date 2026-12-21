@@ -3,8 +3,8 @@ from pathlib import Path
 
 import pytest
 
+from workout_converter.conversion_types import ExerciseSet, Workout
 from workout_converter.macrofactor.parser import read_workout
-from workout_converter.workout import ExerciseSet, Workout
 
 EXPORT_PATH = Path(__file__).parents[2] / "tests" / "fixtures" / "macrofactor.xlsx"
 

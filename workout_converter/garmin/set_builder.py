@@ -1,7 +1,7 @@
+from workout_converter.conversion_types import Workout
+from workout_converter.garmin.exercise_map import resolve_exercise
 from workout_converter.garmin.types import GarminSet, resolve_subtype
-from workout_converter.garmin.workouts import resolve_exercise
 from workout_converter.macrofactor.types import MacroFactorExercise
-from workout_converter.workout import Workout
 
 POUNDS_TO_KG = 0.45359237
 

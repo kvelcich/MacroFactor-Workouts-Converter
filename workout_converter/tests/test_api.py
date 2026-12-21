@@ -3,7 +3,7 @@ from pathlib import Path
 import pytest
 
 from workout_converter.api import _find_workout
-from workout_converter.workout import ExerciseSet, Workout
+from workout_converter.conversion_types import ExerciseSet, Workout
 
 FIXTURES = Path(__file__).parent / "fixtures"
 

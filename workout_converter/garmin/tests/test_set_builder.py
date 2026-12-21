@@ -1,11 +1,11 @@
 import pytest
 from garmin_fit_sdk import Decoder, Encoder, Profile, Stream
 
-from workout_converter.garmin.sets import build_set_messages
-from workout_converter.garmin.types import GarminWorkout
-from workout_converter.garmin.workouts import EXERCISE_MAP
+from workout_converter.conversion_types import ExerciseSet, Workout
+from workout_converter.garmin.exercise_map import EXERCISE_MAP
+from workout_converter.garmin.set_builder import build_set_messages
+from workout_converter.garmin.types import GarminExercise
 from workout_converter.macrofactor.types import MacroFactorExercise
-from workout_converter.workout import ExerciseSet, Workout
 
 
 def _workout() -> Workout:
@@ -59,7 +59,7 @@ def test_build_set_messages_rejects_invalid_mapping(monkeypatch: pytest.MonkeyPa
     monkeypatch.setitem(
         EXERCISE_MAP,
         MacroFactorExercise("Bad Mapping"),
-        GarminWorkout("row", "not_a_row"),
+        GarminExercise("row", "not_a_row"),
     )
     workout = Workout(name="Test", sets=[ExerciseSet("Bad Mapping", None, 5)])
     with pytest.raises(ValueError, match="Invalid Garmin row_exercise_name value"):

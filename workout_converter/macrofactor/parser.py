@@ -4,7 +4,7 @@ from pathlib import Path
 
 from openpyxl import load_workbook
 
-from workout_converter.workout import ExerciseSet, Workout
+from workout_converter.conversion_types import ExerciseSet, Workout
 
 Row = tuple[object, ...]
 

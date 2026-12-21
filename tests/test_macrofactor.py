@@ -26,8 +26,8 @@ def test_read_workout_reads_real_export_layout() -> None:
 
 
 def test_read_workout_rejects_missing_date() -> None:
-    with pytest.raises(ValueError, match="No workout found for 2026-12-18"):
-        read_workout(EXPORT_PATH, date(2026, 12, 18))
+    with pytest.raises(ValueError, match="No workout found for 2026-12-19"):
+        read_workout(EXPORT_PATH, date(2026, 12, 19))
 
 
 def test_read_workout_rejects_multiple_workouts_on_one_date() -> None:

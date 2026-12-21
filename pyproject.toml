@@ -3,6 +3,9 @@ name = "macrofactor-workouts-converter"
 version = "0.1.0"
 readme = "README.md"
 requires-python = ">=3.10"
+dependencies = [
+    "openpyxl>=3.1,<4",
+]
 
 [dependency-groups]
 dev = [
@@ -14,4 +17,5 @@ dev = [
 package = false
 
 [tool.pytest.ini_options]
+pythonpath = ["."]
 testpaths = ["tests"]

@@ -13,6 +13,7 @@ def test_find_workout_matches_garmin_local_date() -> None:
 
     assert workout == Workout(
         name="Pull B",
+        duration_s=1500,
         sets=[
             ExerciseSet(exercise="Lat Pulldown", weight_lb=42.0, reps=7),
             ExerciseSet(exercise="Cable Row", weight_lb=36.0, reps=11),

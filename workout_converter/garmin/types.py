@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+from datetime import datetime
 from typing import NamedTuple, TypedDict
 
 from garmin_fit_sdk import Profile
@@ -11,16 +12,19 @@ class GarminExercise:
 
 
 class _RequiredSetFields(TypedDict):
-    category: list[str]
-    category_subtype: list[int]
-    repetitions: int
     set_type: str
     message_index: int
 
 
 class GarminSet(_RequiredSetFields, total=False):
+    category: list[str]
+    category_subtype: list[int]
+    repetitions: int
     weight: float
     weight_display_unit: str
+    duration: float
+    start_time: datetime
+    timestamp: datetime
 
 
 class _GarminExercises(NamedTuple):

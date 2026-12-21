@@ -11,4 +11,5 @@ class ExerciseSet:
 @dataclass
 class Workout:
     name: str
+    duration_s: int
     sets: list[ExerciseSet]

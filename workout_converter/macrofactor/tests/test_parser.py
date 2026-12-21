@@ -14,6 +14,7 @@ def test_read_workout_reads_real_export_layout() -> None:
 
     assert workout == Workout(
         name="Pull A",
+        duration_s=1800,
         sets=[
             ExerciseSet(exercise="Cable Row", weight_lb=30.0, reps=8),
             ExerciseSet(exercise="Cable Row", weight_lb=40.0, reps=9),

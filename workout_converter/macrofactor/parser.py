@@ -11,6 +11,7 @@ Row = tuple[object, ...]
 
 class Column(str, Enum):
     DATE = "Date"
+    DURATION = "Workout Duration"
     WORKOUT = "Workout"
     EXERCISE = "Exercise"
     WEIGHT = "Weight (lb)"
@@ -39,6 +40,7 @@ def _workout_from_rows(
 
     workout = Workout(
         name=str(rows[0][column_indexes[Column.WORKOUT]]),
+        duration_s=int(rows[0][column_indexes[Column.DURATION]]),
         sets=[],
     )
     for row in rows:

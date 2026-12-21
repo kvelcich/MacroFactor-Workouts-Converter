@@ -5,7 +5,7 @@ import pytest
 
 from workout_converter.garmin.activity import _date_from_messages, read_activity_date
 
-FIT_PATH = Path(__file__).parent / "fixtures" / "activity.fit"
+FIT_PATH = Path(__file__).parents[2] / "tests" / "fixtures" / "activity.fit"
 
 
 def test_read_activity_date_uses_local_date() -> None:

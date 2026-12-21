@@ -6,7 +6,7 @@ import pytest
 from workout_converter.macrofactor.parser import read_workout
 from workout_converter.workout import ExerciseSet, Workout
 
-EXPORT_PATH = Path(__file__).parent / "fixtures" / "macrofactor.xlsx"
+EXPORT_PATH = Path(__file__).parents[2] / "tests" / "fixtures" / "macrofactor.xlsx"
 
 
 def test_read_workout_reads_real_export_layout() -> None:

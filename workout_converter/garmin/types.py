@@ -27,6 +27,17 @@ class GarminSet(_RequiredSetFields, total=False):
     timestamp: datetime
 
 
+@dataclass(frozen=True)
+class FITRecord:
+    """A FIT record with zero-based, end-exclusive byte offsets into the source data."""
+
+    start: int  # Zero-based byte offset where the record starts.
+    end: int  # Exclusive byte offset where the record ends.
+    global_number: int  # FIT global message number.
+    is_definition: bool  # True for definition records; false for data records.
+    raw: bytes  # Exact original bytes for this record.
+
+
 class _GarminExercises(NamedTuple):
     SEATED_CABLE_ROW: GarminExercise
     DUMBBELL_BICEPS_CURL: GarminExercise

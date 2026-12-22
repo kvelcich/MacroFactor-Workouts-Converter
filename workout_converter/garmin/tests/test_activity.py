@@ -37,7 +37,10 @@ def test_date_from_messages_uses_earliest_session_start() -> None:
             "missing timestamp field: timestamp",
         ),
         (
-            {"activity_mesgs": [{"timestamp": 1}], "session_mesgs": [{"start_time": 1}]},
+            {
+                "activity_mesgs": [{"timestamp": 1}],
+                "session_mesgs": [{"start_time": 1}],
+            },
             "missing timestamp field: local_timestamp",
         ),
         (
@@ -49,7 +52,9 @@ def test_date_from_messages_uses_earliest_session_start() -> None:
         ),
     ],
 )
-def test_date_from_messages_rejects_missing_metadata(messages: dict, error: str) -> None:
+def test_date_from_messages_rejects_missing_metadata(
+    messages: dict, error: str
+) -> None:
     with pytest.raises(ValueError, match=error):
         _date_from_messages(messages)
 

@@ -53,25 +53,35 @@ def test_build_set_messages() -> None:
 
 
 def test_build_set_messages_rejects_unknown_exercise() -> None:
-    workout = Workout(name="Test", duration_s=60, sets=[ExerciseSet("Unknown", None, 5)])
+    workout = Workout(
+        name="Test", duration_s=60, sets=[ExerciseSet("Unknown", None, 5)]
+    )
     with pytest.raises(ValueError, match="No Garmin exercise mapping for 'Unknown'"):
         build_set_messages(workout)
 
 
-def test_build_set_messages_rejects_invalid_mapping(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_build_set_messages_rejects_invalid_mapping(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
     monkeypatch.setitem(
         EXERCISE_MAP,
         MacroFactorExercise("Bad Mapping"),
         GarminExercise("row", "not_a_row"),
     )
-    workout = Workout(name="Test", duration_s=60, sets=[ExerciseSet("Bad Mapping", None, 5)])
+    workout = Workout(
+        name="Test", duration_s=60, sets=[ExerciseSet("Bad Mapping", None, 5)]
+    )
     with pytest.raises(ValueError, match="Invalid Garmin row_exercise_name value"):
         build_set_messages(workout)
 
 
 @pytest.mark.parametrize("exercise", EXERCISE_MAP)
-def test_exercise_mappings_resolve_against_profile(exercise: MacroFactorExercise) -> None:
-    workout = Workout(name="Test", duration_s=60, sets=[ExerciseSet(exercise.name, None, 5)])
+def test_exercise_mappings_resolve_against_profile(
+    exercise: MacroFactorExercise,
+) -> None:
+    workout = Workout(
+        name="Test", duration_s=60, sets=[ExerciseSet(exercise.name, None, 5)]
+    )
     assert build_set_messages(workout)[0]["category_subtype"][0] >= 0
 
 

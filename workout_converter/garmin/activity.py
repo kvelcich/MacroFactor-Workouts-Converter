@@ -18,7 +18,9 @@ def _date_from_messages(messages: dict) -> date:
         local_timestamp = activity["local_timestamp"]
         start_time = min(session["start_time"] for session in sessions)
     except KeyError as error:
-        raise ValueError(f"FIT file is missing timestamp field: {error.args[0]}") from error
+        raise ValueError(
+            f"FIT file is missing timestamp field: {error.args[0]}"
+        ) from error
 
     timezone_offset = local_timestamp - timestamp
     local_start = datetime.fromtimestamp(

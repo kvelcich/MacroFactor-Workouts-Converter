@@ -1,7 +1,14 @@
+from dataclasses import dataclass
 from datetime import date, datetime, timezone
 from pathlib import Path
 
 from garmin_fit_sdk import FIT_EPOCH_S, Decoder, Stream
+
+
+@dataclass(frozen=True)
+class ActivityTiming:
+    local_date: date
+    start_time: datetime
 
 
 def _date_from_messages(messages: dict) -> date:
@@ -30,11 +37,34 @@ def _date_from_messages(messages: dict) -> date:
     return local_start.date()
 
 
-def read_activity_date(fit_path: Path) -> date:
+def _start_time_from_messages(messages: dict) -> datetime:
+    timestamps = [
+        record["timestamp"]
+        for record in messages.get("record_mesgs", [])
+        if "timestamp" in record
+    ]
+    if not timestamps:
+        raise ValueError("FIT file contains no timestamped record messages")
+    return datetime.fromtimestamp(min(timestamps) + FIT_EPOCH_S, timezone.utc)
+
+
+def _read_messages(fit_path: Path) -> dict:
     messages, errors = Decoder(Stream.from_file(str(fit_path))).read(
         convert_datetimes_to_dates=False,
         merge_heart_rates=False,
     )
     if errors:
         raise ValueError(f"Could not decode FIT file: {errors[0]}") from errors[0]
-    return _date_from_messages(messages)
+    return messages
+
+
+def read_activity_date(fit_path: Path) -> date:
+    return _date_from_messages(_read_messages(fit_path))
+
+
+def read_activity_timing(fit_path: Path) -> ActivityTiming:
+    messages = _read_messages(fit_path)
+    return ActivityTiming(
+        local_date=_date_from_messages(messages),
+        start_time=_start_time_from_messages(messages),
+    )

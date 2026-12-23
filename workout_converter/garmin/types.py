@@ -46,6 +46,9 @@ class _GarminExercises(NamedTuple):
     AIR_SQUAT: GarminExercise
     BARBELL_BENCH_PRESS: GarminExercise
     LAT_PULLDOWN: GarminExercise
+    WIDE_GRIP_LAT_PULLDOWN: GarminExercise
+    ROPE_HANDLE_CABLE_ROW: GarminExercise
+    SINGLE_ARM_CABLE_REVERSE_FLYE: GarminExercise
 
 
 GARMIN_EXERCISES = _GarminExercises(
@@ -55,6 +58,11 @@ GARMIN_EXERCISES = _GarminExercises(
     AIR_SQUAT=GarminExercise("squat", "air_squat"),
     BARBELL_BENCH_PRESS=GarminExercise("bench_press", "barbell_bench_press"),
     LAT_PULLDOWN=GarminExercise("pull_up", "lat_pulldown"),
+    WIDE_GRIP_LAT_PULLDOWN=GarminExercise("pull_up", "wide_grip_lat_pulldown"),
+    ROPE_HANDLE_CABLE_ROW=GarminExercise("row", "rope_handle_cable_row"),
+    SINGLE_ARM_CABLE_REVERSE_FLYE=GarminExercise(
+        "flye", "single_arm_standing_cable_reverse_flye"
+    ),
 )
 
 

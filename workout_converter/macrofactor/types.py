@@ -14,6 +14,9 @@ class MacroFactorExercises(NamedTuple):
     BODYWEIGHT_SQUAT: MacroFactorExercise
     BENCH_PRESS: MacroFactorExercise
     LAT_PULLDOWN: MacroFactorExercise
+    WIDE_GRIP_LAT_PULLDOWN: MacroFactorExercise
+    CABLE_ROPE_HIGH_ROW: MacroFactorExercise
+    SINGLE_ARM_CABLE_REAR_DELT_FLY: MacroFactorExercise
 
 
 MACROFACTOR_EXERCISES = MacroFactorExercises(
@@ -23,4 +26,9 @@ MACROFACTOR_EXERCISES = MacroFactorExercises(
     BODYWEIGHT_SQUAT=MacroFactorExercise("Bodyweight Squat"),
     BENCH_PRESS=MacroFactorExercise("Bench Press"),
     LAT_PULLDOWN=MacroFactorExercise("Lat Pulldown"),
+    WIDE_GRIP_LAT_PULLDOWN=MacroFactorExercise("Wide Grip Cable Lat Pulldown"),
+    CABLE_ROPE_HIGH_ROW=MacroFactorExercise("Cable Rope High Row"),
+    SINGLE_ARM_CABLE_REAR_DELT_FLY=MacroFactorExercise(
+        "Single Arm Cable Rear Delt Fly"
+    ),
 )

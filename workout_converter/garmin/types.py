@@ -34,6 +34,7 @@ class FITRecord:
     start: int  # Zero-based byte offset where the record starts.
     end: int  # Exclusive byte offset where the record ends.
     global_number: int  # FIT global message number.
+    local_number: int  # Local ID referencing this message's field definition.
     is_definition: bool  # True for definition records; false for data records.
     raw: bytes  # Exact original bytes for this record.
 

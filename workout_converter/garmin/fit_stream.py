@@ -1,52 +1,13 @@
 from dataclasses import dataclass
-from enum import Enum, IntEnum
 
+from workout_converter.garmin.fit_protocol import (
+    Architecture as _Architecture,
+)
+from workout_converter.garmin.fit_protocol import ByteOrder as _ByteOrder
+from workout_converter.garmin.fit_protocol import DefinitionLayout as _DefinitionLayout
+from workout_converter.garmin.fit_protocol import Header as _Header
+from workout_converter.garmin.fit_protocol import RecordHeader as _RecordHeader
 from workout_converter.garmin.types import FITRecord
-
-
-class _Header:
-    MIN_FILE_SIZE = 14
-    SUPPORTED_SIZES = (12, 14)
-    SIGNATURE = b".FIT"
-    SIGNATURE_SLICE = slice(8, 12)
-    DATA_SIZE_SLICE = slice(4, 8)
-    CRC_SIZE = 2
-    SIZE_INDEX = 0
-
-
-class _RecordHeader:
-    COMPRESSED_TIMESTAMP_MASK = 0x80
-    DEFINITION_MASK = 0x40
-    DEVELOPER_FIELDS_MASK = 0x20
-    LOCAL_NUMBER_MASK = 0x0F
-    COMPRESSED_LOCAL_SHIFT = 5
-    COMPRESSED_LOCAL_MASK = 0x03
-
-
-class _DefinitionLayout:
-    HEADER_SIZE = 5
-    FIELD_SIZE = 3
-    ARCHITECTURE_OFFSET = 1
-    GLOBAL_NUMBER_START = 2
-    GLOBAL_NUMBER_END = 4
-    FIELD_COUNT_OFFSET = 4
-    FIELD_SIZE_OFFSET = 1
-
-
-class _ByteOrder(str, Enum):
-    LITTLE = "little"
-    BIG = "big"
-
-
-class _Architecture(IntEnum):
-    LITTLE = 0
-    BIG = 1
-
-    @property
-    def byteorder(self) -> _ByteOrder:
-        if self is _Architecture.LITTLE:
-            return _ByteOrder.LITTLE
-        return _ByteOrder.BIG
 
 
 @dataclass(frozen=True)
@@ -55,7 +16,7 @@ class _Definition:
     payload_size: int
 
 
-class _FITStream:
+class FITStream:
     def __init__(self, data: bytes) -> None:
         data_start, self.data_end = self._parse_header(data)
         self.data = data
@@ -81,6 +42,7 @@ class _FITStream:
                 start=start,
                 end=self.cursor,
                 global_number=definition.global_number,
+                local_number=local_number,
                 is_definition=True,
                 raw=self.data[start : self.cursor],
             )
@@ -102,6 +64,7 @@ class _FITStream:
             start=start,
             end=self.cursor,
             global_number=definition.global_number,
+            local_number=local_number,
             is_definition=False,
             raw=self.data[start : self.cursor],
         )
@@ -161,7 +124,3 @@ class _FITStream:
         if data_end + _Header.CRC_SIZE != len(data):
             raise ValueError("FIT data size does not match file length")
         return header_size, data_end
-
-
-def scan_fit(data: bytes) -> list[FITRecord]:
-    return _FITStream(data).scan()

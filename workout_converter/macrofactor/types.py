@@ -17,6 +17,8 @@ class MacroFactorExercises(NamedTuple):
     WIDE_GRIP_LAT_PULLDOWN: MacroFactorExercise
     CABLE_ROPE_HIGH_ROW: MacroFactorExercise
     SINGLE_ARM_CABLE_REAR_DELT_FLY: MacroFactorExercise
+    SINGLE_ARM_CABLE_CHEST_PRESS: MacroFactorExercise
+    SINGLE_ARM_HIGH_CABLE_LATERAL_RAISE: MacroFactorExercise
 
 
 MACROFACTOR_EXERCISES = MacroFactorExercises(
@@ -30,5 +32,9 @@ MACROFACTOR_EXERCISES = MacroFactorExercises(
     CABLE_ROPE_HIGH_ROW=MacroFactorExercise("Cable Rope High Row"),
     SINGLE_ARM_CABLE_REAR_DELT_FLY=MacroFactorExercise(
         "Single Arm Cable Rear Delt Fly"
+    ),
+    SINGLE_ARM_CABLE_CHEST_PRESS=MacroFactorExercise("Single Arm Cable Chest Press"),
+    SINGLE_ARM_HIGH_CABLE_LATERAL_RAISE=MacroFactorExercise(
+        "Single Arm High Cable Lateral Raise"
     ),
 )

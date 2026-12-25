@@ -5,7 +5,9 @@ readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
     "garmin-fit-sdk>=21.223,<22",
+    "httpx>=0.28,<1",
     "openpyxl>=3.1,<4",
+    "pydantic>=2,<3",
 ]
 
 [dependency-groups]

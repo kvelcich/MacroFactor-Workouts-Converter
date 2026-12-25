@@ -9,10 +9,8 @@ from workout_converter.strava.client import (
     TOKEN_URL,
     StravaApiError,
     StravaClient,
-    StravaScope,
-    StravaTokens,
-    StravaUpload,
 )
+from workout_converter.strava.types import StravaScope, StravaTokens, StravaUpload
 
 
 def _client(handler: Callable[[httpx.Request], httpx.Response]) -> StravaClient:

@@ -22,11 +22,17 @@ from workout_converter.strava.types import (
     _UploadRequest,
 )
 
-AUTHORIZE_URL = "https://www.strava.com/oauth/authorize"
-TOKEN_URL = "https://www.strava.com/oauth/token"
-API_BASE_URL = "https://www.strava.com/api/v3"
-DEFAULT_UPLOAD_POLL_INTERVAL_SECONDS = 1.0
-DEFAULT_UPLOAD_POLL_TIMEOUT_SECONDS = 30.0
+
+class _Endpoints:
+    AUTHORIZE = "https://www.strava.com/oauth/authorize"
+    TOKEN = "https://www.strava.com/oauth/token"
+    UPLOADS = "https://www.strava.com/api/v3/uploads"
+
+
+class _UploadDefaults:
+    POLL_INTERVAL_SECONDS = 1.0
+    POLL_TIMEOUT_SECONDS = 30.0
+
 
 T = TypeVar("T", bound=BaseModel)
 
@@ -69,7 +75,7 @@ class StravaClient:
             state=state,
         )
         query = urlencode(params.model_dump(exclude_none=True, mode="json"))
-        return f"{AUTHORIZE_URL}?{query}"
+        return f"{_Endpoints.AUTHORIZE}?{query}"
 
     def exchange_code(self, code: str) -> StravaTokens:
         return self._request_tokens(
@@ -106,7 +112,7 @@ class StravaClient:
             external_id=external_id,
         )
         response = self._http.post(
-            f"{API_BASE_URL}/uploads",
+            _Endpoints.UPLOADS,
             headers=self._auth_headers(access_token),
             data=request.model_dump(exclude_none=True, mode="json"),
             files={"file": request.file_tuple()},
@@ -117,7 +123,7 @@ class StravaClient:
 
     def get_upload(self, access_token: str, upload_id: int) -> StravaUpload:
         response = self._http.get(
-            f"{API_BASE_URL}/uploads/{upload_id}",
+            f"{_Endpoints.UPLOADS}/{upload_id}",
             headers=self._auth_headers(access_token),
         )
         return self._decode_response(
@@ -129,8 +135,8 @@ class StravaClient:
         access_token: str,
         upload_id: int,
         *,
-        interval: float = DEFAULT_UPLOAD_POLL_INTERVAL_SECONDS,
-        timeout: float = DEFAULT_UPLOAD_POLL_TIMEOUT_SECONDS,
+        interval: float = _UploadDefaults.POLL_INTERVAL_SECONDS,
+        timeout: float = _UploadDefaults.POLL_TIMEOUT_SECONDS,
     ) -> StravaUpload:
         deadline = time.monotonic() + timeout
         while True:
@@ -143,7 +149,7 @@ class StravaClient:
 
     def _request_tokens(self, request: _TokenRequest) -> StravaTokens:
         response = self._http.post(
-            TOKEN_URL, data=request.model_dump(exclude_none=True, mode="json")
+            _Endpoints.TOKEN, data=request.model_dump(exclude_none=True, mode="json")
         )
         token_response = self._decode_response(
             response, _TokenResponse, "Unexpected token response"

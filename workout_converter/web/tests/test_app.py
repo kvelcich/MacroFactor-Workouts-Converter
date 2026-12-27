@@ -4,7 +4,7 @@ import pytest
 from fastapi import Request
 from fastapi.testclient import TestClient
 
-from workout_converter.strava.client import AUTHORIZE_URL
+from workout_converter.strava.client import _Endpoints
 from workout_converter.web.app import create_app
 from workout_converter.web.settings import Settings
 
@@ -31,7 +31,7 @@ def test_strava_connect_stores_state_and_redirects_to_strava() -> None:
 
     assert response.status_code == 302
     parsed = urlparse(response.headers["location"])
-    assert f"{parsed.scheme}://{parsed.netloc}{parsed.path}" == AUTHORIZE_URL
+    assert f"{parsed.scheme}://{parsed.netloc}{parsed.path}" == _Endpoints.AUTHORIZE
     assert parse_qs(parsed.query) == {
         "client_id": ["123"],
         "redirect_uri": ["https://example.test/strava/callback"],

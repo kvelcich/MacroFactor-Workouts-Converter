@@ -4,10 +4,12 @@ from pathlib import Path
 
 from workout_converter.api import convert
 
+CONVERTED_SUFFIX = "_converted.fit"
+
 
 def _output_file(output: Path, garmin_fit: Path) -> Path:
     if output.is_dir():
-        return output / f"{garmin_fit.stem}_converted.fit"
+        return output / f"{garmin_fit.stem}{CONVERTED_SUFFIX}"
     return output
 
 

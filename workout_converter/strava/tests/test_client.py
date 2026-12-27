@@ -5,10 +5,9 @@ import httpx
 import pytest
 
 from workout_converter.strava.client import (
-    AUTHORIZE_URL,
-    TOKEN_URL,
     StravaApiError,
     StravaClient,
+    _Endpoints,
 )
 from workout_converter.strava.types import StravaScope, StravaTokens, StravaUpload
 
@@ -27,7 +26,7 @@ def test_authorization_url() -> None:
     )
 
     parsed = urlparse(url)
-    assert f"{parsed.scheme}://{parsed.netloc}{parsed.path}" == AUTHORIZE_URL
+    assert f"{parsed.scheme}://{parsed.netloc}{parsed.path}" == _Endpoints.AUTHORIZE
     assert parse_qs(parsed.query) == {
         "client_id": ["123"],
         "redirect_uri": ["https://example.test/callback"],
@@ -40,7 +39,7 @@ def test_authorization_url() -> None:
 
 def test_exchange_code() -> None:
     def handler(request: httpx.Request) -> httpx.Response:
-        assert str(request.url) == TOKEN_URL
+        assert str(request.url) == _Endpoints.TOKEN
         assert parse_qs(request.content.decode()) == {
             "client_id": ["123"],
             "client_secret": ["secret"],

@@ -7,6 +7,7 @@ from openpyxl import load_workbook
 from workout_converter.conversion_types import ExerciseSet, Workout
 
 Row = tuple[object, ...]
+WORKSHEET_NAME = "Workout Log"
 
 
 class Column(str, Enum):
@@ -58,9 +59,9 @@ def _workout_from_rows(
 def read_workout(xlsx_path: Path, workout_date: date) -> Workout:
     workbook = load_workbook(xlsx_path, read_only=True, data_only=True)
     try:
-        if "Workout Log" not in workbook.sheetnames:
-            raise ValueError("Workbook has no 'Workout Log' sheet")
-        rows = workbook["Workout Log"].iter_rows(values_only=True)
+        if WORKSHEET_NAME not in workbook.sheetnames:
+            raise ValueError(f"Workbook has no '{WORKSHEET_NAME}' sheet")
+        rows = workbook[WORKSHEET_NAME].iter_rows(values_only=True)
         header = next(rows, None)
         if header is None:
             raise ValueError("'Workout Log' sheet is empty")

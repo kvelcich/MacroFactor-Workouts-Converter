@@ -1,17 +1,14 @@
 import os
+from enum import Enum
 
 from pydantic import BaseModel, ConfigDict, Field, SecretStr, ValidationError
 
-STRAVA_CLIENT_ID_ENV = "STRAVA_CLIENT_ID"
-STRAVA_CLIENT_SECRET_ENV = "STRAVA_CLIENT_SECRET"
-STRAVA_REDIRECT_URI_ENV = "STRAVA_REDIRECT_URI"
-SESSION_SECRET_ENV = "SESSION_SECRET"
-REQUIRED_ENV_VARS = (
-    STRAVA_CLIENT_ID_ENV,
-    STRAVA_CLIENT_SECRET_ENV,
-    STRAVA_REDIRECT_URI_ENV,
-    SESSION_SECRET_ENV,
-)
+
+class EnvVar(str, Enum):
+    STRAVA_CLIENT_ID = "STRAVA_CLIENT_ID"
+    STRAVA_CLIENT_SECRET = "STRAVA_CLIENT_SECRET"
+    STRAVA_REDIRECT_URI = "STRAVA_REDIRECT_URI"
+    SESSION_SECRET = "SESSION_SECRET"
 
 
 class Settings(BaseModel):
@@ -28,18 +25,18 @@ class Settings(BaseModel):
 
     @classmethod
     def from_env(cls) -> "Settings":
-        values = {name: os.environ.get(name, "").strip() for name in REQUIRED_ENV_VARS}
-        missing = [name for name, value in values.items() if not value]
+        values = {name: os.environ.get(name.value, "").strip() for name in EnvVar}
+        missing = [name.value for name, value in values.items() if not value]
         if missing:
             raise RuntimeError(
                 f"Missing required environment variables: {', '.join(missing)}"
             )
         try:
             return cls(
-                strava_client_id=values[STRAVA_CLIENT_ID_ENV],
-                strava_client_secret=values[STRAVA_CLIENT_SECRET_ENV],
-                strava_redirect_uri=values[STRAVA_REDIRECT_URI_ENV],
-                session_secret=values[SESSION_SECRET_ENV],
+                strava_client_id=values[EnvVar.STRAVA_CLIENT_ID],
+                strava_client_secret=values[EnvVar.STRAVA_CLIENT_SECRET],
+                strava_redirect_uri=values[EnvVar.STRAVA_REDIRECT_URI],
+                session_secret=values[EnvVar.SESSION_SECRET],
             )
         except ValidationError as error:
             details = "; ".join(

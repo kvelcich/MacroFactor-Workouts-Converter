@@ -129,8 +129,8 @@ def test_fit_file_replacement_preserves_original_document() -> None:
     assert Decoder(Stream.from_byte_array(bytes(merged))).check_integrity()
 
 
-def test_fit_file_reads_and_writes_paths(tmp_path: Path) -> None:
+def test_fit_file_reads_path(tmp_path: Path) -> None:
     path = tmp_path / "activity.fit"
-    FITFile(_source_fit()).write(path)
+    path.write_bytes(_source_fit())
 
     assert bytes(FITFile.from_path(path)) == path.read_bytes()

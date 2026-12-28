@@ -45,9 +45,5 @@ def _read_messages(fit_path: Path) -> dict:
     return messages
 
 
-def read_activity_date(fit_path: Path) -> date:
-    return read_activity_timing(fit_path).local_date
-
-
 def read_activity_timing(fit_path: Path) -> ActivityTiming:
     return _timing_from_messages(_read_messages(fit_path))

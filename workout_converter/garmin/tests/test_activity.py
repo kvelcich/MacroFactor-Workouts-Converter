@@ -7,7 +7,6 @@ from garmin_fit_sdk import FIT_EPOCH_S, Encoder, Profile
 from workout_converter.garmin.activity import (
     ActivityTiming,
     _timing_from_messages,
-    read_activity_date,
     read_activity_timing,
 )
 
@@ -73,8 +72,8 @@ def test_timing_uses_session_start_even_if_record_is_previous_day() -> None:
     )
 
 
-def test_read_activity_date_uses_local_date() -> None:
-    assert read_activity_date(FIT_PATH) == date(2026, 12, 18)
+def test_read_activity_timing_uses_fixture_local_date() -> None:
+    assert read_activity_timing(FIT_PATH).local_date == date(2026, 12, 18)
 
 
 def test_timing_uses_earliest_session_start() -> None:
@@ -122,9 +121,9 @@ def test_timing_rejects_missing_metadata(messages: dict, error: str) -> None:
         _timing_from_messages(messages)
 
 
-def test_read_activity_date_rejects_invalid_fit(tmp_path: Path) -> None:
+def test_read_activity_timing_rejects_invalid_fit(tmp_path: Path) -> None:
     path = tmp_path / "invalid.fit"
     path.write_text("not a FIT file")
 
     with pytest.raises(ValueError, match="Could not decode FIT file"):
-        read_activity_date(path)
+        read_activity_timing(path)

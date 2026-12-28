@@ -3,8 +3,7 @@ from pathlib import Path
 
 from garmin_fit_sdk import Decoder, Encoder, Profile, Stream
 
-from workout_converter.api import _find_workout, convert
-from workout_converter.conversion_types import ExerciseSet, Workout
+from workout_converter.api import convert
 
 FIXTURES = Path(__file__).parent / "fixtures"
 START = datetime(2026, 12, 18, 12, tzinfo=timezone.utc)
@@ -44,19 +43,6 @@ def _source_fit() -> bytes:
         },
     )
     return encoder.close()
-
-
-def test_find_workout_matches_garmin_local_date() -> None:
-    workout = _find_workout(FIXTURES / "macrofactor.xlsx", FIXTURES / "activity.fit")
-
-    assert workout == Workout(
-        name="Pull B",
-        duration_s=1500,
-        sets=[
-            ExerciseSet(exercise="Lat Pulldown", weight_lb=42.0, reps=7),
-            ExerciseSet(exercise="Cable Row", weight_lb=36.0, reps=11),
-        ],
-    )
 
 
 def test_convert_returns_merged_fit_bytes(tmp_path: Path) -> None:

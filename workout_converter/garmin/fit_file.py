@@ -21,9 +21,6 @@ class FITFile:
     def __bytes__(self) -> bytes:
         return self._data
 
-    def write(self, path: Path) -> None:
-        path.write_bytes(bytes(self))
-
     def replace_sets(self, set_messages: list[GarminSet]) -> "FITFile":
         set_definition = self._get_set_definition()
         encoded_sets = [

@@ -75,6 +75,23 @@ def test_read_workout_ignores_cardio_rows(tmp_path: Path) -> None:
     )
 
 
+def test_read_workout_ignores_unparseable_dates_on_other_rows(
+    tmp_path: Path,
+) -> None:
+    path = _write_workbook(
+        tmp_path / "export.xlsx",
+        [
+            ("12/15/2026", 1200, "Old", "Cable Row", 30, 8),
+            ("2026-12-18", 1200, "Current", "Push-Up", None, 10),
+        ],
+    )
+
+    workout = read_workout(path, date(2026, 12, 18))
+
+    assert workout.name == "Current"
+    assert workout.sets == [ExerciseSet(exercise="Push-Up", weight_lb=None, reps=10)]
+
+
 def test_read_workout_rejects_date_with_only_cardio(tmp_path: Path) -> None:
     path = _write_workbook(
         tmp_path / "export.xlsx",

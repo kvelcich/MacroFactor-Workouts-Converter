@@ -60,7 +60,13 @@ def _as_date(value: CellValue) -> date | None:
     if isinstance(value, date):
         return value
     if isinstance(value, str):
-        return date.fromisoformat(value) if value.strip() else None
+        text = value.strip()
+        if not text:
+            return None
+        try:
+            return date.fromisoformat(text)
+        except ValueError:
+            return None
     return None
 
 

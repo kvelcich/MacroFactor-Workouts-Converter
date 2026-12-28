@@ -8,9 +8,11 @@ CONVERTED_SUFFIX = "_converted.fit"
 
 
 def _output_file(output: Path, garmin_fit: Path) -> Path:
-    if output.is_dir():
+    if output.is_dir() or (not output.exists() and not output.suffix):
         return output / f"{garmin_fit.stem}{CONVERTED_SUFFIX}"
-    return output
+    if output.suffix.lower() == ".fit":
+        return output
+    raise ValueError("--output must be a .fit file or directory")
 
 
 def main(argv: Sequence[str] | None = None) -> None:
@@ -28,8 +30,10 @@ def main(argv: Sequence[str] | None = None) -> None:
         help="Output FIT file or directory for <garmin-stem>_converted.fit",
     )
     args = parser.parse_args(argv)
+    converted = convert(args.macrofactor_xlsx, args.garmin_fit)
     output_file = _output_file(args.output, args.garmin_fit)
-    output_file.write_bytes(convert(args.macrofactor_xlsx, args.garmin_fit))
+    output_file.parent.mkdir(parents=True, exist_ok=True)
+    output_file.write_bytes(converted)
 
 
 if __name__ == "__main__":

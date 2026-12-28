@@ -1,5 +1,5 @@
 from dataclasses import dataclass
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 from garmin_fit_sdk import FIT_EPOCH_S, Decoder, Stream
@@ -11,7 +11,7 @@ class ActivityTiming:
     start_time: datetime
 
 
-def _date_from_messages(messages: dict) -> date:
+def _timing_from_messages(messages: dict) -> ActivityTiming:
     activities = messages.get("activity_mesgs", [])
     if len(activities) != 1:
         raise ValueError("FIT file must contain exactly one activity message")
@@ -23,29 +23,16 @@ def _date_from_messages(messages: dict) -> date:
     try:
         timestamp = activity["timestamp"]
         local_timestamp = activity["local_timestamp"]
-        start_time = min(session["start_time"] for session in sessions)
+        start_timestamp = min(session["start_time"] for session in sessions)
     except KeyError as error:
         raise ValueError(
             f"FIT file is missing timestamp field: {error.args[0]}"
         ) from error
 
     timezone_offset = local_timestamp - timestamp
-    local_start = datetime.fromtimestamp(
-        start_time + timezone_offset + FIT_EPOCH_S,
-        timezone.utc,
-    )
-    return local_start.date()
-
-
-def _start_time_from_messages(messages: dict) -> datetime:
-    timestamps = [
-        record["timestamp"]
-        for record in messages.get("record_mesgs", [])
-        if "timestamp" in record
-    ]
-    if not timestamps:
-        raise ValueError("FIT file contains no timestamped record messages")
-    return datetime.fromtimestamp(min(timestamps) + FIT_EPOCH_S, timezone.utc)
+    start_time = datetime.fromtimestamp(start_timestamp + FIT_EPOCH_S, timezone.utc)
+    local_date = (start_time + timedelta(seconds=timezone_offset)).date()
+    return ActivityTiming(local_date=local_date, start_time=start_time)
 
 
 def _read_messages(fit_path: Path) -> dict:
@@ -59,12 +46,8 @@ def _read_messages(fit_path: Path) -> dict:
 
 
 def read_activity_date(fit_path: Path) -> date:
-    return _date_from_messages(_read_messages(fit_path))
+    return read_activity_timing(fit_path).local_date
 
 
 def read_activity_timing(fit_path: Path) -> ActivityTiming:
-    messages = _read_messages(fit_path)
-    return ActivityTiming(
-        local_date=_date_from_messages(messages),
-        start_time=_start_time_from_messages(messages),
-    )
+    return _timing_from_messages(_read_messages(fit_path))

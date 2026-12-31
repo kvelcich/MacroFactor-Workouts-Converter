@@ -2,13 +2,23 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import pytest
-from garmin_fit_sdk import Decoder, Encoder, Profile, Stream
+from garmin_fit_sdk import CrcCalculator, Decoder, Encoder, Profile, Stream
 
 from workout_converter.garmin.fit_file import FITFile
 from workout_converter.garmin.fit_stream import FITStream
 
 START = datetime(2026, 1, 1, 12, tzinfo=timezone.utc)
 NO_SET_PATH = Path(__file__).parents[2] / "tests" / "fixtures" / "activity.fit"
+
+
+def _with_12_byte_header(data: bytes) -> bytes:
+    raw = bytearray(data)
+    assert raw[0] == 14
+    del raw[12:14]
+    raw[0] = 12
+    crc = CrcCalculator.calculate_crc(raw, 0, len(raw) - 2)
+    raw[-2:] = crc.to_bytes(2, "little")
+    return bytes(raw)
 
 
 def _source_fit() -> bytes:
@@ -111,6 +121,23 @@ def test_replace_sets_decodes_new_timeline() -> None:
     assert "repetitions" not in sets[1]
     assert sets[2]["repetitions"] == 14
     assert [message["heart_rate"] for message in messages["record_mesgs"]] == [80, 81]
+
+
+def test_replace_sets_preserves_12_byte_header() -> None:
+    source = _with_12_byte_header(_source_fit())
+    assert Decoder(Stream.from_byte_array(source)).check_integrity()
+
+    merged = bytes(FITFile(source).replace_sets(_new_sets()))
+
+    assert merged[0] == 12
+    assert Decoder(Stream.from_byte_array(merged)).check_integrity()
+    messages, errors = Decoder(Stream.from_byte_array(merged)).read()
+    assert errors == []
+    assert [message["set_type"] for message in messages["set_mesgs"]] == [
+        "active",
+        "rest",
+        "active",
+    ]
 
 
 def test_replace_sets_requires_existing_definition() -> None:

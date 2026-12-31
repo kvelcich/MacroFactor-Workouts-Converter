@@ -1,6 +1,6 @@
 from enum import Enum
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 
 class StravaScope(str, Enum):
@@ -44,6 +44,14 @@ class _TokenResponse(BaseModel):
     refresh_token: str
     expires_at: int
     athlete: _StravaAthlete | None = None
+    granted_scopes: frozenset[StravaScope] | None = Field(default=None, alias="scope")
+
+    @field_validator("granted_scopes", mode="before")
+    @classmethod
+    def split_scopes(cls, value: object) -> object:
+        if isinstance(value, str):
+            return value.split()
+        return value
 
 
 class _ErrorResponse(BaseModel):
@@ -60,6 +68,7 @@ class StravaTokens(BaseModel):
     refresh_token: str
     expires_at: int
     athlete_id: int | None = None
+    granted_scopes: frozenset[StravaScope] | None = None
 
 
 class StravaUpload(BaseModel):

@@ -162,6 +162,7 @@ class StravaClient:
             refresh_token=token_response.refresh_token,
             expires_at=token_response.expires_at,
             athlete_id=athlete_id,
+            granted_scopes=token_response.granted_scopes,
         )
 
     @staticmethod

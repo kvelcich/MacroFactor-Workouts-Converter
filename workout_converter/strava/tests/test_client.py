@@ -53,6 +53,7 @@ def test_exchange_code() -> None:
                 "refresh_token": "refresh",
                 "expires_at": 1900000000,
                 "athlete": {"id": 456},
+                "scope": "activity:write read",
             },
         )
 
@@ -63,7 +64,24 @@ def test_exchange_code() -> None:
         refresh_token="refresh",
         expires_at=1900000000,
         athlete_id=456,
+        granted_scopes=frozenset({StravaScope.ACTIVITY_WRITE, StravaScope.READ}),
     )
+
+
+def test_exchange_code_rejects_unknown_granted_scope() -> None:
+    def handler(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(
+            200,
+            json={
+                "access_token": "access",
+                "refresh_token": "refresh",
+                "expires_at": 1900000000,
+                "scope": "activity:write future_scope",
+            },
+        )
+
+    with pytest.raises(StravaApiError, match="Unexpected token response"):
+        _client(handler).exchange_code("auth-code")
 
 
 def test_refresh_tokens() -> None:

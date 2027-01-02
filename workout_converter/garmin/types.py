@@ -51,6 +51,9 @@ class _GarminExercises(NamedTuple):
     SINGLE_ARM_CABLE_REVERSE_FLYE: GarminExercise
     SINGLE_ARM_CABLE_CHEST_PRESS: GarminExercise
     ONE_ARM_CABLE_LATERAL_RAISE: GarminExercise
+    UNDERHAND_GRIP_CABLE_ROW: GarminExercise
+    CABLE_CROSSOVER: GarminExercise
+    BEHIND_THE_BACK_ONE_ARM_CABLE_CURL: GarminExercise
 
 
 GARMIN_EXERCISES = _GarminExercises(
@@ -70,6 +73,11 @@ GARMIN_EXERCISES = _GarminExercises(
     ),
     ONE_ARM_CABLE_LATERAL_RAISE=GarminExercise(
         "lateral_raise", "one_arm_cable_lateral_raise"
+    ),
+    UNDERHAND_GRIP_CABLE_ROW=GarminExercise("row", "underhand_grip_cable_row"),
+    CABLE_CROSSOVER=GarminExercise("flye", "cable_crossover"),
+    BEHIND_THE_BACK_ONE_ARM_CABLE_CURL=GarminExercise(
+        "curl", "behind_the_back_one_arm_cable_curl"
     ),
 )
 
